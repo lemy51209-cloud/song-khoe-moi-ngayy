@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sống khỏe mỗi ngày</title>
+<style>
+/* PHAN CHUNG */
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;color:#26352b;background:#f5f8f1}
+button{cursor:pointer;font-size:15px}
+header{padding:22px 7%;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-weight:bold;color:#28633a;font-size:22px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button{border:0;background:transparent;padding:10px 13px;border-radius:20px;color:#34513a}
+nav button:hover,nav button.active{background:#28633a;color:white}
+.page{display:none}
+.page.active{display:block}
+.container{max-width:1100px;margin:auto;padding:35px 6%}
+.back{margin-top:24px;padding:11px 18px;border:0;border-radius:8px;background:#28633a;color:white}
+footer{text-align:center;padding:25px;background:#e8f0e3;color:#42634a}
+
+/* TRANG CHU - phong cach hien dai, dep nhat */
+#home{background:#f5f8f1;min-height:80vh}
+.home-hero{margin:25px auto 35px;max-width:1100px;width:88%;min-height:360px;border-radius:28px;padding:55px 7%;display:flex;align-items:center;justify-content:space-between;gap:25px;background:linear-gradient(120deg,#dcefd5,#f7f8e9);overflow:hidden}
+.home-hero h1{font-size:clamp(34px,5vw,58px);line-height:1.1;color:#205b34;margin:10px 0}
+.home-hero p{font-size:18px;line-height:1.7;max-width:520px}
+.home-hero .art{font-size:clamp(90px,15vw,165px)}
+.small-title{color:#57915d;font-weight:bold;letter-spacing:2px}
+.home-cards{max-width:1100px;margin:auto;padding:0 6% 45px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.home-card{background:white;padding:23px;border-radius:18px;box-shadow:0 6px 22px #315c2412;border:1px solid #e5eddf}
+.home-card .emoji{font-size:38px}
+.home-card h3{color:#28633a}
+.home-card p{line-height:1.5;color:#637267}
+.home-card button{border:0;background:#e8f3e2;color:#28633a;padding:10px 14px;border-radius:20px;font-weight:bold}
+.home-note{max-width:1100px;margin:0 auto 40px;width:88%;text-align:center;background:#28633a;color:white;padding:24px;border-radius:18px}
+
+/* TRANG DINH DUONG - phong cach pastel, don gian */
+#nutrition{background:#fff9ed;color:#554532}
+.nutri-head{background:#f8dfb2;padding:45px 8%;text-align:center}
+.nutri-head h2{font-family:Georgia,serif;font-size:38px;color:#80552b;margin:10px}
+.nutri-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.nutri-box{background:#fff;border:2px dashed #e6bd80;padding:22px;border-radius:12px}
+.nutri-box h3{color:#a66b32}
+.nutri-box .emoji{font-size:42px}
+.nutri-tip{background:#f6e8ce;padding:18px;border-radius:10px;margin-top:20px;line-height:1.6}
+
+/* TRANG VAN DONG - phong cach the thao */
+#exercise{background:#eef6ff;color:#263d58}
+.sport-head{background:#244f7d;color:white;padding:45px 8%;text-align:center}
+.sport-head h2{font-size:38px;margin:10px}
+.sport-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sport-box{background:white;padding:24px;border-left:7px solid #4f91c9;border-radius:8px;box-shadow:0 3px 9px #23476a12}
+.sport-box h3{color:#28618f}
+.sport-box .emoji{font-size:38px}
+.sport-tip{background:#d9eafa;padding:18px;border-radius:8px;margin-top:20px;line-height:1.6}
+#exercise .back{background:#244f7d}
+
+/* TRANG GIAC NGU - phong cach dem, toi gian */
+#sleep{background:#f0effa;color:#34304e}
+.sleep-head{background:#302c54;color:white;text-align:center;padding:48px 8%}
+.sleep-head h2{font-family:Georgia,serif;font-size:39px;margin:10px}
+.sleep-content{max-width:850px;margin:auto;padding:35px 7%}
+.sleep-row{display:flex;align-items:center;gap:18px;background:white;padding:19px;margin:14px 0;border-radius:14px}
+.sleep-row .emoji{font-size:38px}
+.sleep-row h3{margin:0 0 7px;color:#514b82}
+.sleep-tip{background:#dedcf4;padding:18px;border-radius:14px;line-height:1.6}
+#sleep .back{background:#514b82}
+
+/* TRANG TINH THAN - phong cach so tay, am ap */
+#mental{background:#fff1f2;color:#5d4149}
+.mind-head{background:#f5d6dc;padding:45px 8%;text-align:center}
+.mind-head h2{font-family:Georgia,serif;font-size:38px;color:#9a5366;margin:10px}
+.mind-paper{max-width:850px;margin:30px auto;padding:28px 7%;background:#fffdfb;border-radius:5px;box-shadow:5px 6px 0 #e8c2cb;line-height:1.7}
+.mind-paper h3{color:#ad6577}
+.mind-paper li{padding:5px 0}
+.mind-quote{font-family:Georgia,serif;font-style:italic;text-align:center;color:#a45e72;font-size:21px;margin:25px 0}
+#mental .back{background:#a45e72}
+
+@media(max-width:750px){
+ header{justify-content:center}
+ .home-hero{flex-direction:column;text-align:center;padding:35px 7%}
+ .home-cards{grid-template-columns:1fr 1fr}
+ .nutri-grid,.sport-grid{grid-template-columns:1fr}
+ .sleep-row{align-items:flex-start}
+}
+@media(max-width:450px){.home-cards{grid-template-columns:1fr}nav{justify-content:center}nav button{padding:9px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">🌿 SỐNG KHỎE MỖI NGÀY</div>
+ <nav>
+  <button class="active" onclick="showPage('home',this)">Trang chủ</button>
+  <button onclick="showPage('nutrition',this)">Dinh dưỡng</button>
+  <button onclick="showPage('exercise',this)">Vận động</button>
+  <button onclick="showPage('sleep',this)">Giấc ngủ</button>
+  <button onclick="showPage('mental',this)">Tinh thần</button>
+ </nav>
+</header>
+
+<!-- TRANG CHU -->
+<section id="home" class="page active">
+ <div class="home-hero">
+  <div>
+   <div class="small-title">CHĂM SÓC BẢN THÂN TỪ ĐIỀU NHỎ NHẤT</div>
+   <h1>Sống khỏe<br>mỗi ngày!</h1>
+   <p>Một cơ thể khỏe mạnh và một tinh thần vui vẻ bắt đầu từ những thói quen giản dị. Cùng khám phá nhé!</p>
+  </div>
+  <div class="art">🌱🍎</div>
+ </div>
+ <div class="home-cards">
+  <div class="home-card"><div class="emoji">🥗</div><h3>Dinh dưỡng</h3><p>Ăn uống đa dạng và cân bằng để cơ thể luôn được chăm sóc.</p><button onclick="showPage('nutrition')">Tìm hiểu thêm →</button></div>
+  <div class="home-card"><div class="emoji">🏃</div><h3>Vận động</h3><p>Dành thời gian hoạt động mỗi ngày theo cách mình yêu thích.</p><button onclick="showPage('exercise')">Tìm hiểu thêm →</button></div>
+  <div class="home-card"><div class="emoji">🌙</div><h3>Giấc ngủ</h3><p>Ngủ đủ và đúng giờ giúp cơ thể nghỉ ngơi, phục hồi.</p><button onclick="showPage('sleep')">Tìm hiểu thêm →</button></div>
+  <div class="home-card"><div class="emoji">💗</div><h3>Tinh thần</h3><p>Lắng nghe cảm xúc và dành thời gian cho bản thân.</p><button onclick="showPage('mental')">Tìm hiểu thêm →</button></div>
+ </div>
+ <div class="home-note"><h2>🌼 Khỏe mạnh không cần bắt đầu từ điều lớn lao</h2><p>Hãy chọn một thói quen tốt và kiên trì thực hiện mỗi ngày!</p></div>
+</section>
+
+<!-- TRANG CON 1: DINH DUONG -->
+<section id="nutrition" class="page">
+ <div class="nutri-head"><div style="font-size:55px">🥑 🍎 🥕</div><h2>Dinh dưỡng lành mạnh</h2><p>Ăn ngon, ăn đủ và ăn đa dạng mỗi ngày.</p></div>
+ <div class="container">
+  <h2>Ăn uống cân bằng có lợi gì?</h2>
+  <p>Một chế độ ăn đa dạng giúp cơ thể nhận được các chất dinh dưỡng cần thiết để học tập, vui chơi và phát triển.</p>
+  <div class="nutri-grid">
+   <div class="nutri-box"><div class="emoji">🥦</div><h3>Ăn đa dạng</h3><p>Kết hợp rau xanh, trái cây, ngũ cốc và các thực phẩm cung cấp chất đạm.</p></div>
+   <div class="nutri-box"><div class="emoji">💧</div><h3>Uống đủ nước</h3><p>Uống nước đều đặn trong ngày, đặc biệt khi vận động hoặc thời tiết nóng.</p></div>
+   <div class="nutri-box"><div class="emoji">🍭</div><h3>Hạn chế đồ ngọt</h3><p>Không nên dùng quá nhiều nước ngọt, bánh kẹo và thức ăn nhiều đường.</p></div>
+  </div>
+  <div class="nutri-tip"><b>Gợi ý nhỏ:</b> Ăn đủ bữa, không bỏ bữa sáng và thử bổ sung thêm rau xanh vào bữa ăn.</div>
+  <button class="back" onclick="showPage('home')">← Quay về trang chủ</button>
+ </div>
+</section>
+
+<!-- TRANG CON 2: VAN DONG -->
+<section id="exercise" class="page">
+ <div class="sport-head"><div style="font-size:55px">⚽ 🏸 🏃</div><h2>VẬN ĐỘNG MỖI NGÀY</h2><p>Đứng dậy, vận động và nạp thêm năng lượng!</p></div>
+ <div class="container">
+  <h2>Vì sao chúng ta cần vận động?</h2>
+  <p>Vận động thường xuyên giúp cơ thể linh hoạt, tăng sức bền và tạo cảm giác vui vẻ, thoải mái hơn.</p>
+  <div class="sport-grid">
+   <div class="sport-box"><div class="emoji">🚶</div><h3>1. Đi bộ</h3><p>Đi bộ đến những địa điểm gần nhà hoặc đi dạo cùng người thân.</p></div>
+   <div class="sport-box"><div class="emoji">🏸</div><h3>2. Chơi thể thao</h3><p>Có thể chọn cầu lông, bóng đá, bơi lội hoặc đạp xe.</p></div>
+   <div class="sport-box"><div class="emoji">🧘</div><h3>3. Giãn cơ</h3><p>Thực hiện vài động tác giãn cơ nhẹ nhàng sau thời gian ngồi học lâu.</p></div>
+   <div class="sport-box"><div class="emoji">💃</div><h3>4. Nhảy theo nhạc</h3><p>Bật bài nhạc yêu thích và vận động theo nhịp điệu.</p></div>
+  </div>
+  <div class="sport-tip"><b>NHỚ NHÉ!</b> Khởi động trước khi tập, chọn hoạt động phù hợp và nghỉ ngơi khi thấy mệt.</div>
+  <button class="back" onclick="showPage('home')">← Về trang chủ</button>
+ </div>
+</section>
+
+<!-- TRANG CON 3: GIAC NGU -->
+<section id="sleep" class="page">
+ <div class="sleep-head"><div style="font-size:55px">🌙 ⭐ ☁️</div><h2>Giấc ngủ khoa học</h2><p>Đêm ngon giấc, ngày tràn năng lượng.</p></div>
+ <div class="sleep-content">
+  <h2>Những thói quen giúp ngủ ngon</h2>
+  <p>Giấc ngủ rất quan trọng đối với sức khỏe và khả năng tập trung. Hãy thử xây dựng một lịch sinh hoạt hợp lý.</p>
+  <div class="sleep-row"><div class="emoji">⏰</div><div><h3>Ngủ đúng giờ</h3><p>Cố gắng duy trì giờ đi ngủ và thức dậy tương đối ổn định.</p></div></div>
+  <div class="sleep-row"><div class="emoji">📵</div><div><h3>Hạn chế điện thoại</h3><p>Giảm sử dụng điện thoại trước khi ngủ để dễ thư giãn hơn.</p></div></div>
+  <div class="sleep-row"><div class="emoji">🛏️</div><div><h3>Ngủ đủ giấc</h3><p>Thanh thiếu niên thường cần khoảng 8–10 giờ ngủ mỗi đêm.</p></div></div>
+  <div class="sleep-tip">✨ <b>Mẹo trước khi ngủ:</b> Sắp xếp góc ngủ gọn gàng, giảm ánh sáng và đọc vài trang sách nhẹ nhàng.</div>
+  <button class="back" onclick="showPage('home')">← Về trang chủ</button>
+ </div>
+</section>
+
+<!-- TRANG CON 4: TINH THAN -->
+<section id="mental" class="page">
+ <div class="mind-head"><div style="font-size:55px">🌷 ☁️ 💗</div><h2>Chăm sóc sức khỏe tinh thần</h2><p>Yêu thương bản thân từ những điều giản dị.</p></div>
+ <div class="mind-paper">
+  <h2>Đừng quên chăm sóc cảm xúc của mình!</h2>
+  <p>Sức khỏe tinh thần là một phần quan trọng của cuộc sống. Khi tinh thần thoải mái, chúng ta có thể học tập, làm việc và kết nối với mọi người tốt hơn.</p>
+  <h3>💌 Một vài điều bạn có thể làm:</h3>
+  <ul>
+   <li><b>Chia sẻ cảm xúc:</b> Trò chuyện với gia đình, bạn bè hoặc người mình tin tưởng.</li>
+   <li><b>Nghỉ ngơi hợp lý:</b> Dành thời gian thư giãn sau khi học tập và làm việc.</li>
+   <li><b>Làm điều mình thích:</b> Nghe nhạc, đọc sách, vẽ tranh hoặc chăm sóc cây.</li>
+   <li><b>Suy nghĩ tích cực:</b> Ghi nhận những cố gắng nhỏ của bản thân mỗi ngày.</li>
+  </ul>
+  <div class="mind-quote">“Bạn không cần phải hoàn hảo, chỉ cần biết quan tâm đến chính mình.”</div>
+  <p>Nếu cảm thấy căng thẳng kéo dài, đừng ngại tìm sự giúp đỡ từ người lớn đáng tin cậy.</p>
+  <button class="back" onclick="showPage('home')">← Về trang chủ</button>
+ </div>
+</section>
+
+<footer>🌿 SỐNG KHỎE MỖI NGÀY 🌿<br><small>Một dự án nhỏ về những thói quen tốt trong cuộc sống.</small></footer>
+<script>
+function showPage(pageName,button){
+ var pages=document.getElementsByClassName("page");
+ for(var i=0;i<pages.length;i++){pages[i].classList.remove("active");}
+ document.getElementById(pageName).classList.add("active");
+ var buttons=document.querySelectorAll("nav button");
+ for(var j=0;j<buttons.length;j++){buttons[j].classList.remove("active");}
+ if(button){button.classList.add("active");}
+ else{
+  for(var k=0;k<buttons.length;k++){
+   if(buttons[k].getAttribute("onclick").indexOf(pageName)>-1){buttons[k].classList.add("active");}
+  }
+ }
+ window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
